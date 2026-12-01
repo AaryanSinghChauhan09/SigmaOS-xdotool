@@ -3,7 +3,7 @@ name = "SigmaOS-xdotool"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS SigmaOS-xdotool component"
+description = "SigmaOS-xdotool component"
 upstream = []
 
 [contract]

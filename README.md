@@ -1,6 +1,6 @@
 # SigmaOS-xdotool
 
-SigmaOS SigmaOS-xdotool component
+SigmaOS-xdotool component
 
 - **Category:** Components
 - **Engine:** component
