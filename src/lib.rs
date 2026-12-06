@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-xdotool - X11 Automation Tool component
 // xdotool-style X11 window/keyboard/mouse automation for scripts,
 // inspired by Arch's xdotool package.
