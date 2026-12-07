@@ -71,13 +71,24 @@ fn main() {
         "search" => {
             let pattern = need(&args, 1, "pattern");
             let class_only = args.iter().any(|a| a == "--class");
-            XdoCommand::Search { pattern, class_only }
+            XdoCommand::Search {
+                pattern,
+                class_only,
+            }
         }
-        "geometry" => XdoCommand::GetGeometry { window: need(&args, 1, "window") },
-        "name" => XdoCommand::GetWindowName { window: need(&args, 1, "window") },
+        "geometry" => XdoCommand::GetGeometry {
+            window: need(&args, 1, "window"),
+        },
+        "name" => XdoCommand::GetWindowName {
+            window: need(&args, 1, "window"),
+        },
         "active" => XdoCommand::GetActiveWindow,
-        "activate" => XdoCommand::Activate { window: need(&args, 1, "window") },
-        "close" => XdoCommand::Close { window: need(&args, 1, "window") },
+        "activate" => XdoCommand::Activate {
+            window: need(&args, 1, "window"),
+        },
+        "close" => XdoCommand::Close {
+            window: need(&args, 1, "window"),
+        },
         "move" => XdoCommand::MoveWindow {
             window: need(&args, 1, "window"),
             x: parse_i32(&need(&args, 2, "x")),
@@ -95,8 +106,12 @@ fn main() {
             width: parse_u32(&need(&args, 4, "width")),
             height: parse_u32(&need(&args, 5, "height")),
         },
-        "key" => XdoCommand::Key { keysym: need(&args, 1, "keysym") },
-        "type" => XdoCommand::Type { text: need(&args, 1, "text") },
+        "key" => XdoCommand::Key {
+            keysym: need(&args, 1, "keysym"),
+        },
+        "type" => XdoCommand::Type {
+            text: need(&args, 1, "text"),
+        },
         "mousemove" => XdoCommand::MouseMove {
             x: parse_i32(&need(&args, 1, "x")),
             y: parse_i32(&need(&args, 2, "y")),
@@ -117,7 +132,9 @@ fn main() {
         "mousepos" => XdoCommand::GetMousePosition,
         "list" => XdoCommand::ListWindows,
         "getdesktop" => XdoCommand::GetDesktop,
-        "setdesktop" => XdoCommand::SetDesktop { num: parse_u32(&need(&args, 1, "num")) },
+        "setdesktop" => XdoCommand::SetDesktop {
+            num: parse_u32(&need(&args, 1, "num")),
+        },
         "getdisplay" => XdoCommand::GetDisplay,
         other => {
             eprintln!("sigmaos-xdotool: unknown command: {other}");

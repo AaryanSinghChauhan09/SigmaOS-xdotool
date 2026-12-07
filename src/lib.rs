@@ -63,8 +63,10 @@ impl Window {
 
     /// Center coordinates
     pub fn center(&self) -> (i32, i32) {
-        (self.geometry.x + self.geometry.width as i32 / 2,
-         self.geometry.y + self.geometry.height as i32 / 2)
+        (
+            self.geometry.x + self.geometry.width as i32 / 2,
+            self.geometry.y + self.geometry.height as i32 / 2,
+        )
     }
 }
 
@@ -144,9 +146,19 @@ pub enum XdoCommand {
     /// Move window
     MoveWindow { window: String, x: i32, y: i32 },
     /// Resize window
-    ResizeWindow { window: String, width: u32, height: u32 },
+    ResizeWindow {
+        window: String,
+        width: u32,
+        height: u32,
+    },
     /// Move+resize window
-    WindowMoveResize { window: String, x: i32, y: i32, width: u32, height: u32 },
+    WindowMoveResize {
+        window: String,
+        x: i32,
+        y: i32,
+        width: u32,
+        height: u32,
+    },
     /// Send keystrokes
     Key { keysym: String },
     /// Type text
@@ -171,9 +183,14 @@ pub enum XdoCommand {
 pub fn build_args(cmd: &XdoCommand) -> Vec<String> {
     let mut args = vec!["xdotool".to_string()];
     match cmd {
-        XdoCommand::Search { pattern, class_only } => {
+        XdoCommand::Search {
+            pattern,
+            class_only,
+        } => {
             args.push("search".to_string());
-            if *class_only { args.push("--class".to_string()); }
+            if *class_only {
+                args.push("--class".to_string());
+            }
             args.push(pattern.clone());
         }
         XdoCommand::GetGeometry { window } => {
@@ -201,13 +218,23 @@ pub fn build_args(cmd: &XdoCommand) -> Vec<String> {
             args.push(x.to_string());
             args.push(y.to_string());
         }
-        XdoCommand::ResizeWindow { window, width, height } => {
+        XdoCommand::ResizeWindow {
+            window,
+            width,
+            height,
+        } => {
             args.push("windowsize".to_string());
             args.push(window.clone());
             args.push(width.to_string());
             args.push(height.to_string());
         }
-        XdoCommand::WindowMoveResize { window, x, y, width, height } => {
+        XdoCommand::WindowMoveResize {
+            window,
+            x,
+            y,
+            width,
+            height,
+        } => {
             args.push("windowsize".to_string());
             args.push(window.clone());
             args.push(format!("{}x{}", width, height));
@@ -339,7 +366,9 @@ impl WindowManager {
 
     /// Move window
     pub fn move_window(&mut self, window_id: u32, x: i32, y: i32) -> Result<(), XdoError> {
-        let w = self.windows.iter_mut()
+        let w = self
+            .windows
+            .iter_mut()
             .find(|w| w.id == window_id)
             .ok_or(XdoError::WindowNotFound(window_id))?;
         w.geometry.x = x;
@@ -348,8 +377,15 @@ impl WindowManager {
     }
 
     /// Resize window
-    pub fn resize_window(&mut self, window_id: u32, width: u32, height: u32) -> Result<(), XdoError> {
-        let w = self.windows.iter_mut()
+    pub fn resize_window(
+        &mut self,
+        window_id: u32,
+        width: u32,
+        height: u32,
+    ) -> Result<(), XdoError> {
+        let w = self
+            .windows
+            .iter_mut()
             .find(|w| w.id == window_id)
             .ok_or(XdoError::WindowNotFound(window_id))?;
         w.geometry.width = width;
@@ -359,7 +395,9 @@ impl WindowManager {
 
     /// Minimize window
     pub fn minimize(&mut self, window_id: u32) -> Result<(), XdoError> {
-        let w = self.windows.iter_mut()
+        let w = self
+            .windows
+            .iter_mut()
             .find(|w| w.id == window_id)
             .ok_or(XdoError::WindowNotFound(window_id))?;
         w.minimized = true;
@@ -369,7 +407,9 @@ impl WindowManager {
 
     /// Restore window
     pub fn restore(&mut self, window_id: u32) -> Result<(), XdoError> {
-        let w = self.windows.iter_mut()
+        let w = self
+            .windows
+            .iter_mut()
             .find(|w| w.id == window_id)
             .ok_or(XdoError::WindowNotFound(window_id))?;
         w.minimized = false;
@@ -404,14 +444,17 @@ impl WindowManager {
 
     /// List windows on current desktop
     pub fn windows_on_desktop(&self) -> Vec<&Window> {
-        self.windows.iter()
+        self.windows
+            .iter()
             .filter(|w| w.desktop == self.current_desktop)
             .collect()
     }
 }
 
 impl Default for WindowManager {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 // ============================================================================
@@ -452,7 +495,12 @@ mod tests {
             name: name.to_string(),
             class: "test".to_string(),
             instance: "test".to_string(),
-            geometry: Geometry { x: 0, y: 0, width: 800, height: 600 },
+            geometry: Geometry {
+                x: 0,
+                y: 0,
+                width: 800,
+                height: 600,
+            },
             desktop: 0,
             active: false,
             minimized: false,
@@ -537,15 +585,22 @@ mod tests {
 
     #[test]
     fn test_build_args() {
-        let args = build_args(&XdoCommand::Activate { window: "0x1234".into() });
+        let args = build_args(&XdoCommand::Activate {
+            window: "0x1234".into(),
+        });
         assert!(args.contains(&"windowactivate".to_string()));
         assert!(args.contains(&"0x1234".to_string()));
 
-        let args = build_args(&XdoCommand::Key { keysym: "Return".into() });
+        let args = build_args(&XdoCommand::Key {
+            keysym: "Return".into(),
+        });
         assert!(args.contains(&"key".to_string()));
         assert!(args.contains(&"Return".to_string()));
 
-        let args = build_args(&XdoCommand::Click { button: MouseButton::Left, repeat: 2 });
+        let args = build_args(&XdoCommand::Click {
+            button: MouseButton::Left,
+            repeat: 2,
+        });
         assert!(args.contains(&"click".to_string()));
         assert!(args.contains(&"2".to_string()));
         assert!(args.contains(&"left".to_string()));
@@ -554,9 +609,20 @@ mod tests {
     #[test]
     fn test_window_center() {
         let w = Window {
-            id: 1, name: "Test".into(), class: "test".into(), instance: "test".into(),
-            geometry: Geometry { x: 100, y: 50, width: 800, height: 600 },
-            desktop: 0, active: false, minimized: false, pid: 1,
+            id: 1,
+            name: "Test".into(),
+            class: "test".into(),
+            instance: "test".into(),
+            geometry: Geometry {
+                x: 100,
+                y: 50,
+                width: 800,
+                height: 600,
+            },
+            desktop: 0,
+            active: false,
+            minimized: false,
+            pid: 1,
         };
         assert_eq!(w.center(), (500, 350));
     }
