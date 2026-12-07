@@ -4,7 +4,6 @@
 // inspired by Arch's xdotool package.
 
 use std::fmt;
-use std::path::PathBuf;
 
 // ============================================================================
 // WINDOW INFO
