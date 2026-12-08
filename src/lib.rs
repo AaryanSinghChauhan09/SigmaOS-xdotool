@@ -288,7 +288,9 @@ pub fn build_args(cmd: &XdoCommand) -> Vec<String> {
 // WINDOW MANAGER
 // ============================================================================
 
-/// Manages X11 windows (simulated)
+/// In-memory X11 window model for automation logic and tests.
+/// The `sigmaos-xdotool` CLI performs real window operations by
+/// delegating to the `xdotool` binary via [`build_args`].
 pub struct WindowManager {
     windows: Vec<Window>,
     active_window: Option<u32>,
