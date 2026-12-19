@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xdotool-maintenance
-description: Maintain SigmaOS-xdotool (system): SigmaOS-xdotool component
+description: "Maintain SigmaOS-xdotool (system): SigmaOS-xdotool component"
 ---
 
 # SigmaOS-xdotool Maintenance & Parity Skill
