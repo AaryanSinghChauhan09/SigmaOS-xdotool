@@ -1,6 +1,6 @@
 # SigmaOS-xdotool
 
-SigmaOS-xdotool component
+sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS.
 
 ## Overview
 
