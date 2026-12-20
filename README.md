@@ -17,7 +17,7 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-wl-clipboard](../SigmaOS-wl-clipboard/README.md) — Wayland clipboard- [SigmaOS-omasnap](../SigmaOS-omasnap/README.md) — screenshot
+- [SigmaOS-wl-clipboard](https://github.com/AaryanSinghChauhan09/SigmaOS-wl-clipboard) — Wayland clipboard- [SigmaOS-omasnap](https://github.com/AaryanSinghChauhan09/SigmaOS-omasnap) — screenshot
 
 ## Commands
 
