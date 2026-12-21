@@ -7,7 +7,7 @@ description = "sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["xdotool", "sigmaos-xdotool"]
 depends_on = []
 
 [maturity]
