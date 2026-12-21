@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-xdotool
 - **Description:** sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS
-- **Implementation:** Rust crate — 2 source file(s), ~782 LOC
+- **Implementation:** Rust — 3 source file(s), ~792 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): regenerate with extracted CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
