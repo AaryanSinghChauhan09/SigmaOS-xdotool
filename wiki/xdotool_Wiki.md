@@ -4,7 +4,7 @@ SigmaOS-xdotool component
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `xdotool`, `sigmaos-xdotool`
 - **Maturity:** Implemented
 - **Language:** rust
 
