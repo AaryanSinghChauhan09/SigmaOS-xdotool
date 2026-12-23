@@ -3,7 +3,7 @@ name = "SigmaOS-xdotool"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS"
+description = "CLI wrapper around xdotool for SigmaOS"
 license = "GPL-3.0-or-later"
 upstream = []
 

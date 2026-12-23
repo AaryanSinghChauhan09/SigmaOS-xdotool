@@ -1,6 +1,6 @@
 # SigmaOS-xdotool
 
-- **Description:** sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS
+- **Description:** CLI wrapper around xdotool for SigmaOS
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~782 non-empty LOC
 - **Tests:** `tests/` present

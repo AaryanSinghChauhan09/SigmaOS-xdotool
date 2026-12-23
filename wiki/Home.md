@@ -1,10 +1,10 @@
 # SigmaOS-xdotool
 
-sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS.
+CLI wrapper around xdotool for SigmaOS.
 
 ## Overview
 
-`SigmaOS-xdotool` — sigmaos-xdotool — CLI wrapper around xdotool for SigmaOS. It follows the fleet-wide
+`SigmaOS-xdotool` — CLI wrapper around xdotool for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
